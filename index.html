@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeStore - Premium E-commerce</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo -->
+                <div class="logo" onclick="showPage('home')">
+                    <div class="logo-icon">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <span class="logo-text">LuxeStore</span>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="Search products..." class="search-input">
+                </div>
+
+                <!-- Navigation Icons -->
+                <div class="nav-icons">
+                    <button class="nav-btn" onclick="showPage('wishlist')" id="wishlistBtn">
+                        <i class="fas fa-heart"></i>
+                        <span class="badge" id="wishlistCount">0</span>
+                    </button>
+                    <button class="nav-btn" onclick="showPage('cart')" id="cartBtn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge" id="cartCount">0</span>
+                    </button>
+                    <button class="nav-btn" onclick="showAuthModal()" id="authBtn">
+                        <i class="fas fa-user"></i>
+                        <span>Sign In</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- Categories -->
+            <div class="categories">
+                <button class="category-btn active" onclick="filterByCategory('all')">All Products</button>
+                <button class="category-btn" onclick="filterByCategory('electronics')">Electronics</button>
+                <button class="category-btn" onclick="filterByCategory('fashion')">Fashion</button>
+                <button class="category-btn" onclick="filterByCategory('home')">Home & Garden</button>
+                <button class="category-btn" onclick="filterByCategory('sports')">Sports</button>
+                <button class="category-btn" onclick="filterByCategory('books')">Books</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <div id="homePage" class="page active">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-background">
+                    <div class="floating-element floating-1"></div>
+                    <div class="floating-element floating-2"></div>
+                    <div class="floating-element floating-3"></div>
+                    <div class="floating-element floating-4"></div>
+                </div>
+                
+                <div class="container">
+                    <div class="hero-content">
+                        <div class="hero-text">
+                            <div class="hero-badge">
+                                <i class="fas fa-sparkles"></i>
+                                <span>Premium Shopping Experience</span>
+                            </div>
+                            <h1 class="hero-title">
+                                <span class="gradient-text">Discover</span><br>
+                                <span>Your Style</span>
+                            </h1>
+                            <p class="hero-description">
+                                Explore our curated collection of premium products with exclusive deals and lightning-fast delivery.
+                            </p>
+                            <div class="hero-actions">
+                                <button class="btn-primary" onclick="scrollToProducts()">
+                                    <span>Shop Now</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                                <div class="hero-stats">
+                                    <div class="customer-avatars">
+                                        <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=40&h=40&fit=crop" alt="Customer">
+                                        <img src="https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=40&h=40&fit=crop" alt="Customer">
+                                        <img src="https://images.pexels.com/photos/1674752/pexels-photo-1674752.jpeg?auto=compress&cs=tinysrgb&w=40&h=40&fit=crop" alt="Customer">
+                                    </div>
+                                    <div class="rating-info">
+                                        <div class="stars">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                        <p>50k+ Happy Customers</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="hero-products">
+                            <div class="product-showcase">
+                                <div class="showcase-item">
+                                    <img src="https://images.pexels.com/photos/90946/pexels-photo-90946.jpeg?auto=compress&cs=tinysrgb&w=300&h=200&fit=crop" alt="Headphones">
+                                    <h3>Premium Headphones</h3>
+                                    <p class="price">$299</p>
+                                </div>
+                                <div class="showcase-item">
+                                    <img src="https://images.pexels.com/photos/336372/pexels-photo-336372.jpeg?auto=compress&cs=tinysrgb&w=300&h=200&fit=crop" alt="Smart Watch">
+                                    <h3>Smart Watch</h3>
+                                    <p class="price">$599</p>
+                                </div>
+                                <div class="showcase-item">
+                                    <img src="https://images.pexels.com/photos/1649771/pexels-photo-1649771.jpeg?auto=compress&cs=tinysrgb&w=300&h=200&fit=crop" alt="Designer Bag">
+                                    <h3>Designer Bag</h3>
+                                    <p class="price">$199</p>
+                                </div>
+                                <div class="showcase-item">
+                                    <img src="https://images.pexels.com/photos/1598300/pexels-photo-1598300.jpeg?auto=compress&cs=tinysrgb&w=300&h=200&fit=crop" alt="Speaker">
+                                    <h3>Wireless Speaker</h3>
+                                    <p class="price">$149</p>
+                                </div>
+                            </div>
+                            <div class="discount-badge">
+                                <div class="discount-text">
+                                    <div class="discount-percent">50%</div>
+                                    <div class="discount-off">OFF</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Products Section -->
+            <section class="products-section" id="productsSection">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Featured Products</h2>
+                        <p>Discover our carefully curated collection of premium products</p>
+                    </div>
+                    
+                    <div class="products-filters">
+                        <div class="filter-info">
+                            <i class="fas fa-filter"></i>
+                            <span id="productCount">8 products found</span>
+                        </div>
+                        <div class="sort-container">
+                            <label>Sort by:</label>
+                            <select id="sortSelect" onchange="sortProducts()">
+                                <option value="featured">Featured</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="rating">Rating</option>
+                                <option value="name">Name</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="products-grid" id="productsGrid">
+                        <!-- Products will be dynamically loaded here -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Cart Page -->
+        <div id="cartPage" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <button class="back-btn" onclick="showPage('home')">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h1>Shopping Cart</h1>
+                    <span class="item-count" id="cartItemCount">0 items</span>
+                </div>
+                
+                <div class="cart-content">
+                    <div class="cart-items" id="cartItems">
+                        <!-- Cart items will be dynamically loaded here -->
+                    </div>
+                    
+                    <div class="cart-summary">
+                        <div class="summary-card">
+                            <h3><i class="fas fa-shopping-bag"></i> Order Summary</h3>
+                            <div class="summary-row">
+                                <span>Subtotal</span>
+                                <span id="subtotal">$0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Shipping</span>
+                                <span id="shipping">$10.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Tax</span>
+                                <span id="tax">$0.00</span>
+                            </div>
+                            <hr>
+                            <div class="summary-row total">
+                                <span>Total</span>
+                                <span id="total">$0.00</span>
+                            </div>
+                            <button class="btn-primary checkout-btn" onclick="showPage('checkout')">
+                                <i class="fas fa-credit-card"></i>
+                                Proceed to Checkout
+                            </button>
+                            <div class="security-badge">
+                                <i class="fas fa-lock"></i>
+                                <span>Secure SSL encrypted checkout</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wishlist Page -->
+        <div id="wishlistPage" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <i class="fas fa-heart heart-icon"></i>
+                    <h1>My Wishlist</h1>
+                    <span class="item-count" id="wishlistItemCount">0 items</span>
+                </div>
+                
+                <div class="wishlist-grid" id="wishlistGrid">
+                    <!-- Wishlist items will be dynamically loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Checkout Page -->
+        <div id="checkoutPage" class="page">
+            <div class="container">
+                <div class="checkout-steps">
+                    <div class="step active" data-step="shipping">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Shipping</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" data-step="payment">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Payment</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" data-step="review">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Review</span>
+                    </div>
+                </div>
+
+                <div class="checkout-content">
+                    <div class="checkout-form">
+                        <!-- Shipping Form -->
+                        <div id="shippingForm" class="form-section active">
+                            <h2><i class="fas fa-map-marker-alt"></i> Shipping Information</h2>
+                            <form class="form-grid">
+                                <div class="form-group">
+                                    <label>First Name *</label>
+                                    <input type="text" id="firstName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Last Name *</label>
+                                    <input type="text" id="lastName" required>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label>Email Address *</label>
+                                    <input type="email" id="email" required>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label>Phone Number *</label>
+                                    <input type="tel" id="phone" required>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label>Street Address *</label>
+                                    <input type="text" id="address" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>City *</label>
+                                    <input type="text" id="city" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>State *</label>
+                                    <input type="text" id="state" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>ZIP Code *</label>
+                                    <input type="text" id="zipCode" required>
+                                </div>
+                            </form>
+                            <button class="btn-primary" onclick="nextCheckoutStep()">Continue to Payment</button>
+                        </div>
+
+                        <!-- Payment Form -->
+                        <div id="paymentForm" class="form-section">
+                            <h2><i class="fas fa-credit-card"></i> Payment Information</h2>
+                            <form class="form-grid">
+                                <div class="form-group full-width">
+                                    <label>Card Number *</label>
+                                    <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Expiry Date *</label>
+                                    <input type="text" id="expiryDate" placeholder="MM/YY" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>CVV *</label>
+                                    <input type="text" id="cvv" placeholder="123" required>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label>Cardholder Name *</label>
+                                    <input type="text" id="cardName" required>
+                                </div>
+                            </form>
+                            <div class="security-info">
+                                <i class="fas fa-lock"></i>
+                                <span>Your payment information is encrypted and secure</span>
+                            </div>
+                            <div class="form-actions">
+                                <button class="btn-secondary" onclick="prevCheckoutStep()">Back to Shipping</button>
+                                <button class="btn-primary" onclick="nextCheckoutStep()">Review Order</button>
+                            </div>
+                        </div>
+
+                        <!-- Review Form -->
+                        <div id="reviewForm" class="form-section">
+                            <h2><i class="fas fa-check-circle"></i> Review Your Order</h2>
+                            <div id="orderReview">
+                                <!-- Order review will be populated here -->
+                            </div>
+                            <div class="form-actions">
+                                <button class="btn-secondary" onclick="prevCheckoutStep()">Back to Payment</button>
+                                <button class="btn-primary" onclick="placeOrder()">Place Order</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="order-summary">
+                        <div class="summary-card">
+                            <h3>Order Summary</h3>
+                            <div class="summary-row">
+                                <span>Subtotal</span>
+                                <span id="checkoutSubtotal">$0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Shipping</span>
+                                <span id="checkoutShipping">$10.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Tax</span>
+                                <span id="checkoutTax">$0.00</span>
+                            </div>
+                            <hr>
+                            <div class="summary-row total">
+                                <span>Total</span>
+                                <span id="checkoutTotal">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="authTitle">Welcome Back</h2>
+                <button class="close-btn" onclick="closeAuthModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form id="authForm" class="auth-form">
+                <div class="form-group" id="nameFields" style="display: none;">
+                    <div class="name-inputs">
+                        <input type="text" id="authFirstName" placeholder="First Name">
+                        <input type="text" id="authLastName" placeholder="Last Name">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <div class="input-with-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="authEmail" placeholder="Email Address" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="authPassword" placeholder="Password" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword()">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-group" id="confirmPasswordField" style="display: none;">
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="authConfirmPassword" placeholder="Confirm Password">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-primary auth-submit">Sign In</button>
+            </form>
+            
+            <div class="auth-toggle">
+                <p id="authToggleText">Don't have an account? <button onclick="toggleAuthMode()">Sign up</button></p>
+            </div>
+            
+            <div class="demo-info">
+                <p>Demo: Use any email and password to sign in</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content product-modal-content">
+            <button class="close-btn" onclick="closeProductModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="productModalContent">
+                <!-- Product details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Success Modal -->
+    <div id="orderSuccessModal" class="modal">
+        <div class="modal-content success-modal">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Order Confirmed!</h2>
+            <p>Thank you for your purchase! Your order has been successfully placed.</p>
+            <div class="order-details">
+                <p>Order #<span id="orderNumber">12345678</span></p>
+                <p class="order-total">$<span id="orderTotal">0.00</span></p>
+            </div>
+            <button class="btn-primary" onclick="closeOrderSuccess()">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <span class="logo-text">LuxeStore</span>
+                    </div>
+                    <p>Your ultimate destination for premium products with exceptional quality and unmatched customer service.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="#">Electronics</a></li>
+                        <li><a href="#">Fashion</a></li>
+                        <li><a href="#">Home & Garden</a></li>
+                        <li><a href="#">Sports</a></li>
+                        <li><a href="#">Books</a></li>
+                        <li><a href="#">Beauty</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> 123 Shopping St, City, ST 12345</p>
+                        <p><i class="fas fa-phone"></i> (555) 123-4567</p>
+                        <p><i class="fas fa-envelope"></i> support@luxestore.com</p>
+                    </div>
+                    <div class="newsletter">
+                        <h4>Newsletter</h4>
+                        <div class="newsletter-form">
+                            <input type="email" placeholder="Your email">
+                            <button class="btn-primary">Subscribe</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 LuxeStore. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
